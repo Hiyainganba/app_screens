@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'core/app_theme.dart';
 import 'services/api_client.dart';
 import 'services/local_storage_service.dart';
@@ -38,37 +39,38 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  // Use http://localhost:8000 in Chrome; change to http://10.0.2.2:8000 for Android emulator
   final ApiClient _apiClient = ApiClient(baseUrl: 'http://localhost:8000');
-  String _healthStatus = 'Not checked yet';
+  String _healthStatus = 'Offline';
 
   Future<void> _testHealth() async {
     setState(() => _healthStatus = 'Checking...');
     final ok = await _apiClient.checkHealth();
     setState(() {
-      _healthStatus = ok ? 'Backend online (200)' : 'Backend unreachable';
+      _healthStatus = ok ? 'Online' : 'Offline';
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Week 1 Starter',
+      title: 'App Client',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.industrialTheme,
       home: Scaffold(
-        appBar: AppBar(title: const Text('Core Services Check')),
+        appBar: AppBar(title: const Text('System Status')),
         body: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('Hive Box Open: ${LocalStorageService.appBox.isOpen}'),
+              Text(
+                'Local Storage: ${LocalStorageService.appBox.isOpen ? 'Ready' : 'Closed'}',
+              ),
               const SizedBox(height: 12),
-              Text('API Status: $_healthStatus'),
+              Text('API: $_healthStatus'),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: _testHealth,
-                child: const Text('Check /api/v1/health'),
+                child: const Text('Check API'),
               ),
             ],
           ),

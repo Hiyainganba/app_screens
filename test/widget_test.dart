@@ -15,12 +15,12 @@ void main() {
     await Hive.close();
   });
 
-  testWidgets('Core services screen smoke test', (WidgetTester tester) async {
+  testWidgets('System status screen smoke test', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    expect(find.text('Core Services Check'), findsOneWidget);
-    expect(find.text('Hive Box Open: true'), findsOneWidget);
-    expect(find.text('API Status: Not checked yet'), findsOneWidget);
-    expect(find.text('Check /api/v1/health'), findsOneWidget);
+    expect(find.text('System Status'), findsOneWidget);
+    expect(find.text('Local Storage: Ready'), findsOneWidget);
+    expect(find.text('API: Offline'), findsOneWidget);
+    expect(find.text('Check API'), findsOneWidget);
   });
 }

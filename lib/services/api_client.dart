@@ -29,13 +29,6 @@ class ApiClient {
           }
           handler.next(options);
         },
-        onError: (DioException error, handler) {
-          // ignore: avoid_print
-          print(
-            'Dio error [${error.response?.statusCode}] on ${error.requestOptions.path}: ${error.message}',
-          );
-          handler.next(error);
-        },
       ),
     );
   }
@@ -55,12 +48,8 @@ class ApiClient {
   Future<bool> checkHealth() async {
     try {
       final response = await dio.get('/api/v1/health');
-      // ignore: avoid_print
-      print('GET /api/v1/health status: ${response.statusCode}');
       return response.statusCode == 200;
-    } on DioException catch (e) {
-      // ignore: avoid_print
-      print('GET /api/v1/health failed: ${e.type} - ${e.message}');
+    } on DioException {
       return false;
     }
   }
